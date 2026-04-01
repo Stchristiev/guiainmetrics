@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Apresentação Executiva — Inmetrics</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --darker: #161616;
+    --pink: #FF0055;
+    --cyan: #00E5CC;
+    --white: #F5F5F5;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 100%;
+    background: var(--pink);
+  }
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--pink); }
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(245,245,245,0.65);
+    max-width: 640px;
+    border-left: 2px solid var(--cyan);
+    padding-left: 16px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item { font-size: 13px; color: var(--muted); }
+  .hero-meta-item strong { color: var(--cyan); display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 980px; margin: 0 auto; padding: 0 40px; }
+
+  section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  h2 span { color: var(--cyan); }
+  h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+  p { margin-bottom: 16px; color: rgba(245,245,245,0.8); }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--white); font-weight: 600; }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--darker);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    padding: 24px 28px;
+    border-radius: 2px;
+    margin: 28px 0;
+  }
+  .callout.pink { border-left-color: var(--pink); }
+  .callout-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .callout.pink .callout-label { color: var(--pink); }
+  .callout p { font-size: 15px; margin-bottom: 0; }
+
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin: 36px 0;
+    background: var(--border);
+  }
+  .stat-box {
+    background: var(--darker);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .stat-source {
+    font-size: 10px;
+    color: rgba(136,136,136,0.5);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* ── NARRATIVE ARC ── */
+  .arc {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 40px 0;
+    overflow-x: auto;
+  }
+  .arc-step {
+    flex: 1;
+    min-width: 140px;
+    background: var(--darker);
+    border: 1px solid var(--border);
+    padding: 24px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .arc-step::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--muted);
+    z-index: 2;
+    background: var(--black);
+    padding: 2px 4px;
+  }
+  .arc-step:last-child::after { display: none; }
+  .arc-step.active { border-color: var(--pink); background: rgba(255,0,85,0.06); }
+  .arc-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--pink);
+    opacity: 0.3;
+    line-height: 1;
+  }
+  .arc-step.active .arc-num { opacity: 1; }
+  .arc-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 6px 0 4px;
+    color: var(--white);
+  }
+  .arc-step.active .arc-title { color: var(--cyan); }
+  .arc-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* ── PILLAR BLOCK ── */
+  .pillar {
+    background: var(--darker);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 48px;
+    overflow: hidden;
+  }
+  .pillar-header {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .pillar-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--pink);
+    line-height: 0.85;
+    flex-shrink: 0;
+    opacity: 0.25;
+  }
+  .pillar-title-block {}
+  .pillar-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+  .pillar-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pillar-subtitle { font-size: 14px; color: var(--muted); }
+  .pillar-body { padding: 28px 32px; }
+
+  /* ── COMPARISON ── */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 24px 0;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .compare-col { background: var(--dark); padding: 20px 22px; }
+  .compare-header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-col:first-child .compare-header { color: #cc3333; }
+  .compare-col:last-child .compare-header { color: var(--cyan); }
+  .compare-item {
+    font-size: 14px;
+    color: rgba(245,245,245,0.7);
+    margin-bottom: 10px;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .compare-item::before { content: '—'; position: absolute; left: 0; }
+  .compare-col:first-child .compare-item::before { color: #cc3333; }
+  .compare-col:last-child .compare-item::before { color: var(--cyan); }
+
+  /* ── SLIDE MOCK ── */
+  .slide-mock {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .slide-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .slide-mock.bad .slide-label { color: #cc3333; background: rgba(204,51,51,0.08); }
+  .slide-mock.good .slide-label { color: var(--cyan); background: rgba(0,229,204,0.06); }
+  .slide-content {
+    padding: 20px 22px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(245,245,245,0.65);
+    font-family: monospace;
+  }
+  .slide-content .slide-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .slide-mock.good .slide-content .slide-title { color: var(--cyan); }
+  .slide-content ul { list-style: none; padding: 0; }
+  .slide-content ul li { padding-left: 14px; position: relative; margin-bottom: 4px; }
+  .slide-content ul li::before { content: '•'; position: absolute; left: 0; color: var(--muted); }
+  .slide-mock.good .slide-content ul li::before { color: var(--cyan); }
+  .slide-content .stat-big {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--pink);
+    display: block;
+    margin: 4px 0;
+  }
+  .slide-content .visual-block {
+    background: rgba(0,229,204,0.08);
+    border: 1px solid rgba(0,229,204,0.2);
+    border-radius: 2px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 12px;
+    color: var(--cyan);
+    font-family: 'Barlow', sans-serif;
+  }
+
+  /* ── FRAMEWORK GRID ── */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .framework-card {
+    background: var(--darker);
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    border-radius: 2px;
+    border-top: 2px solid var(--cyan);
+  }
+  .framework-card h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+  .framework-card p { font-size: 13px; color: rgba(245,245,245,0.65); margin: 0; line-height: 1.55; }
+
+  /* ── LANGUAGE TABLE ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    margin: 24px 0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    background: var(--darker);
+    border-bottom: 1px solid var(--border);
+  }
+  .lang-header.bad-h { color: #cc3333; }
+  .lang-header.good-h { color: var(--cyan); }
+  .lang-row {
+    background: var(--dark);
+    padding: 12px 18px;
+    font-size: 14px;
+    color: rgba(245,245,245,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.5;
+  }
+  .lang-row.bad-lang { color: rgba(204,100,100,0.85); font-style: italic; }
+  .lang-row.good-lang { color: rgba(200,255,248,0.85); }
+
+  /* ── PRINCIPLES ── */
+  .principle-list { margin: 28px 0; }
+  .principle-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .principle-item:last-child { border-bottom: none; }
+  .principle-icon {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--pink);
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+  }
+  .principle-text h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .principle-text p { font-size: 14px; color: rgba(245,245,245,0.65); margin: 0; }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    margin: 20px 0;
+  }
+  .checklist li {
+    padding: 10px 0;
+    padding-left: 28px;
+    position: relative;
+    font-size: 14px;
+    color: rgba(245,245,245,0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.5;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .footer-brand span { color: var(--pink); }
+  .footer-note { font-size: 12px; color: var(--muted); }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 1px;
+    margin: 4px 4px 4px 0;
+  }
+  .tag-cyan { background: rgba(0,229,204,0.1); color: var(--cyan); border: 1px solid rgba(0,229,204,0.2); }
+  .tag-pink { background: rgba(255,0,85,0.1); color: var(--pink); border: 1px solid rgba(255,0,85,0.2); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 60px 28px 48px; }
+    .container { padding: 0 24px; }
+    .compare { grid-template-columns: 1fr; }
+    .lang-grid { grid-template-columns: 1fr; }
+    .arc { flex-direction: column; }
+    .arc-step::after { display: none; }
+    .pillar-header { flex-direction: column; gap: 8px; }
+    .footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Inmetrics · Inmetrics Day · 2025–2026</div>
+  <h1>Guia de <span>Apresentação</span><br>Executiva</h1>
+  <p class="hero-sub">
+    Um modelo estratégico para transformar visitas comerciais em conversas de valor — da preparação ao fechamento, com a linguagem de quem fala de negócio para negócio.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>Audiência</strong>C-Level / Diretores de Cliente</div>
+    <div class="hero-meta-item"><strong>Contexto</strong>Inmetrics Day · Visitas Comerciais</div>
+    <div class="hero-meta-item"><strong>Tom</strong>Peer-to-Peer · Estratégico</div>
+    <div class="hero-meta-item"><strong>Pilares</strong>5 eixos narrativos</div>
+  </div>
+</div>
+
+<!-- SECTION: O PROBLEMA -->
+<section>
+  <div class="container">
+    <div class="section-label">O problema que este guia resolve</div>
+    <h2>Por que a maioria das<br><span>apresentações falha</span></h2>
+    <p>A maioria das apresentações comerciais — mesmo as bem feitas visualmente — não gera conversas de valor com C-level. Não é um problema de design. É um problema de abordagem.</p>
+
+    <div class="callout pink">
+      <div class="callout-label">O diagnóstico</div>
+      <p>Apresentações técnicas educam. Apresentações executivas <strong>provocam</strong>. Um diretor não precisa entender como sua solução funciona — ele precisa sentir que você entende <strong>o problema dele</strong> melhor do que ele mesmo.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-number">74%</div>
+        <div class="stat-desc">dos executivos escolhem o vendedor que primeiro estrutura sua visão de compra</div>
+        <div class="stat-source">Forrester Research</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">17min</div>
+        <div class="stat-desc">tempo médio que um C-level dedica a uma apresentação antes de decidir engajar ou sair</div>
+        <div class="stat-source">Gartner Executive Survey</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">53%</div>
+        <div class="stat-desc">da experiência de compra B2B é determinada pela qualidade da interação comercial — não do produto</div>
+        <div class="stat-source">CEB / Gartner</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">70%</div>
+        <div class="stat-desc">das decisões executivas têm forte componente emocional e contextual, não puramente racional</div>
+        <div class="stat-source">Harvard Business Review</div>
+      </div>
+    </div>
+
+    <p>Esses dados apontam para a mesma direção: <strong>quem chega com contexto e com um ponto de vista sólido sobre o negócio do cliente vence a conversa antes de mostrar qualquer solução.</strong></p>
+  </div>
+</section>
+
+<!-- SECTION: A NARRATIVA -->
+<section>
+  <div class="container">
+    <div class="section-label">A espinha dorsal do modelo</div>
+    <h2>A narrativa dos <span>5 pilares</span></h2>
+    <p>Os 5 pilares não são tópicos de uma apresentação. São <strong>uma jornada emocional e lógica</strong> que leva o executivo de cliente do contexto dele até a decisão. Cada pilar cumpre um papel específico nessa jornada.</p>
+
+    <div class="arc">
+      <div class="arc-step active">
+        <div class="arc-num">01</div>
+        <div class="arc-title">Contexto</div>
+        <div class="arc-sub">Eu conheço o seu mundo</div>
+      </div>
+      <div class="arc-step active">
+        <div class="arc-num">02</div>
+        <div class="arc-title">Desafio</div>
+        <div class="arc-sub">Eu entendo sua dor</div>
+      </div>
+      <div class="arc-step active">
+        <div class="arc-num">03</div>
+        <div class="arc-title">Proposição</div>
+        <div class="arc-sub">Existe um caminho</div>
+      </div>
+      <div class="arc-step active">
+        <div class="arc-num">04</div>
+        <div class="arc-title">Soluções</div>
+        <div class="arc-sub">Esse caminho é concreto</div>
+      </div>
+      <div class="arc-step active">
+        <div class="arc-num">05</div>
+        <div class="arc-title">Case</div>
+        <div class="arc-sub">Outros já percorreram</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Princípio narrativo — The Sparkline (Nancy Duarte)</div>
+      <p>Toda apresentação executiva de impacto alterna entre <strong>"o mundo como é"</strong> (dores, realidade do cliente) e <strong>"o mundo como poderia ser"</strong> (oportunidades, impacto). Essa tensão é o que mantém a atenção e cria senso de urgência.</p>
+    </div>
+
+    <div class="framework-grid">
+      <div class="framework-card">
+        <h4>The Challenger Sale (CEB)</h4>
+        <p>Os melhores vendedores B2B ensinam algo novo ao cliente, customizam para o contexto dele e tomam controle da conversa. Não respondem — provocam. Este guia opera nesse modelo.</p>
+      </div>
+      <div class="framework-card">
+        <h4>Minto Pyramid (McKinsey)</h4>
+        <p>Conclua primeiro, depois sustente. C-level não precisa ver o caminho para chegar à resposta — precisa da resposta e depois decide se quer o raciocínio. Nunca construa suspense.</p>
+      </div>
+      <div class="framework-card">
+        <h4>Golden Circle (Simon Sinek)</h4>
+        <p>Comece pelo Por quê — o propósito e o impacto no negócio do cliente. Só depois o Como (abordagem) e O quê (soluções). A ordem convencional está invertida.</p>
+      </div>
+      <div class="framework-card">
+        <h4>Jobs to Be Done (Christensen)</h4>
+        <p>O cliente não compra tecnologia. Ele "contrata" uma solução para um trabalho que precisa ser feito. Apresente suas soluções pelo trabalho que elas realizam, não pelo que são.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PILAR 1 ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Os 5 pilares — em profundidade</div>
+    <h2>Pilares na <span>prática</span></h2>
+
+    <div class="pillar">
+      <div class="pillar-header">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title-block">
+          <div class="pillar-tag">Pilar 1 · Abertura</div>
+          <div class="pillar-title">Contexto de Mercado</div>
+          <div class="pillar-subtitle">Objetivo: mostrar que você entende o mundo do cliente — antes de falar da Inmetrics</div>
+        </div>
+      </div>
+      <div class="pillar-body">
+        <p>Este é o momento mais subestimado de qualquer apresentação executiva. A maioria das empresas abre com "quem somos" — a Inmetrics não pode cometer esse erro. Abrir com contexto de mercado cria um espelho: o cliente vê que você estudou o setor dele, e isso constrói credibilidade sem precisar falar de você.</p>
+
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-header">✕ Abordagem Errada</div>
+            <div class="compare-item">Slide institucional como abertura</div>
+            <div class="compare-item">Linha do tempo da empresa</div>
+            <div class="compare-item">Lista de clientes e certificações</div>
+            <div class="compare-item">Apresentação do time presente</div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-header">✓ Abordagem Certa</div>
+            <div class="compare-item">1–2 fatos sobre o setor do cliente que provoquem reflexão</div>
+            <div class="compare-item">Uma tendência de mercado que cria urgência</div>
+            <div class="compare-item">Um dado que valide o que o cliente já sente</div>
+            <div class="compare-item">Uma pergunta retórica que instala o problema</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px">Exemplo de slide — Contexto (Varejo)</h3>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="slide-mock bad">
+            <div class="slide-label">✕ Slide Ruim</div>
+            <div class="slide-content">
+              <div class="slide-title">Sobre a Inmetrics</div>
+              <ul>
+                <li>24 anos de mercado</li>
+                <li>+500 especialistas em IA</li>
+                <li>Presença em 3 países</li>
+                <li>Líder ISG Provider Lens</li>
+                <li>Parceria AWS</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-mock good">
+            <div class="slide-label">✓ Slide Ideal</div>
+            <div class="slide-content">
+              <div class="slide-title">O varejo em 2025</div>
+              <span class="stat-big">68%</span>
+              <div style="font-size:13px;margin-bottom:12px;color:rgba(245,245,245,0.7)">dos CIOs de varejo apontam time-to-market como principal gargalo para competitividade digital</div>
+              <div class="visual-block">→ A velocidade de lançamento virou vantagem competitiva — mas a maioria opera com arquiteturas que foram desenhadas para outra era.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:24px">
+          <div class="callout-label">Tom de linguagem — Peer-to-Peer</div>
+          <p>Não diga "o mercado está mudando". Diga: <strong>"A pressão por velocidade que você sente hoje é estrutural — não vai reduzir. A questão é quem vai transformar isso em vantagem primeiro."</strong></p>
+        </div>
+
+        <h3 style="margin-top:28px">Gatilhos de conversa após o slide</h3>
+        <ul class="checklist">
+          <li>Como esse cenário que estou descrevendo se manifesta aqui na [empresa do cliente]?</li>
+          <li>Vocês já mapearam onde essa pressão está mais concentrada no roadmap de vocês?</li>
+          <li>Esse dado ressoa? Porque o que estamos vendo em outros [varejistas/bancos/telecoms] é ainda mais acentuado.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PILAR 2 -->
+    <div class="pillar">
+      <div class="pillar-header">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title-block">
+          <div class="pillar-tag">Pilar 2 · Tensão</div>
+          <div class="pillar-title">Desafio de Negócios</div>
+          <div class="pillar-subtitle">Objetivo: nomear a dor com precisão cirúrgica — antes do cliente precisar explicar</div>
+        </div>
+      </div>
+      <div class="pillar-body">
+        <p>Esse é o pilar que separa apresentações medianas de apresentações que geram conversas. Quando você consegue articular o desafio do cliente com mais clareza do que ele mesmo conseguiria, a dinâmica muda completamente. Ele para de avaliar e começa a confiar.</p>
+        <p>O objetivo não é listar todos os problemas possíveis de um setor. É escolher <strong>1 a 3 desafios críticos</strong>, hierarquizados por impacto de negócio, e apresentá-los com dados que confirmem o que o cliente já sente mas não conseguiu quantificar.</p>
+
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-header">✕ Linguagem Técnica</div>
+            <div class="compare-item">Débito técnico em sistemas legados</div>
+            <div class="compare-item">Falta de cobertura de testes automatizados</div>
+            <div class="compare-item">Ausência de pipeline de CI/CD</div>
+            <div class="compare-item">Inconsistência nos ambientes de QA</div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-header">✓ Linguagem de Negócio</div>
+            <div class="compare-item">Lançamentos atrasados custam fatia de mercado</div>
+            <div class="compare-item">Cada bug em produção é uma experiência de cliente destruída</div>
+            <div class="compare-item">Times de produto bloqueados por dependências de infraestrutura</div>
+            <div class="compare-item">Decisões baseadas em intuição porque os dados chegam tarde demais</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px">Exemplos por setor</h3>
+        <div class="framework-grid" style="margin-top:16px">
+          <div class="framework-card">
+            <h4>Varejo</h4>
+            <p>Sazonalidade exige escala que a operação atual não suporta. Cada pico de Black Friday expõe fragilidades que custam receita e reputação.</p>
+          </div>
+          <div class="framework-card">
+            <h4>Serviços Financeiros</h4>
+            <p>Regulação crescente + fintechs ágeis criam uma corrida onde tempo de conformidade e time-to-market nunca foram tão antagônicos.</p>
+          </div>
+          <div class="framework-card">
+            <h4>Telecom</h4>
+            <p>Stacks legadas atrapalham a personalização de jornada — e o cliente que não se sente visto vai embora sem avisar.</p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px">
+          <div class="slide-mock bad">
+            <div class="slide-label">✕ Slide Ruim</div>
+            <div class="slide-content">
+              <div class="slide-title">Desafios do Mercado</div>
+              <ul>
+                <li>Transformação digital acelerada</li>
+                <li>Necessidade de inovação constante</li>
+                <li>Complexidade de sistemas</li>
+                <li>Escassez de talentos de TI</li>
+                <li>Pressão por custos</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-mock good">
+            <div class="slide-label">✓ Slide Ideal</div>
+            <div class="slide-content">
+              <div class="slide-title">O real custo da lentidão</div>
+              <div class="visual-block">Um dia de atraso num lançamento crítico = receita não capturada + custo de oportunidade + exposição competitiva</div>
+              <div style="font-size:13px;color:rgba(245,245,245,0.7);margin-top:8px">Para varejistas do Tier 1 brasileiro, isso representa <span style="color:var(--pink);font-weight:600">R$ 2–8M por evento</span> — sem contar reputação.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILAR 3 -->
+    <div class="pillar">
+      <div class="pillar-header">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title-block">
+          <div class="pillar-tag">Pilar 3 · Virada</div>
+          <div class="pillar-title">Proposição de Valor</div>
+          <div class="pillar-subtitle">Objetivo: mostrar como a Inmetrics transforma o problema em vantagem competitiva</div>
+        </div>
+      </div>
+      <div class="pillar-body">
+        <p>Este é o momento da virada narrativa. Você instalou a tensão — agora oferece o caminho. A proposição <strong>não é sobre produtos</strong>. É sobre o resultado de negócio que o cliente pode alcançar com a parceria certa.</p>
+        <p>A Inmetrics tem um ativo diferencial poderoso aqui: <strong>Business, Engineered</strong> não é um slogan — é um posicionamento. Significa que a abordagem une rigor de engenharia com visão de negócio. Use isso como âncora da proposição.</p>
+
+        <div class="callout">
+          <div class="callout-label">Estrutura ideal de proposição executiva</div>
+          <p><strong>[Verbo de transformação]</strong> + <strong>[contexto do cliente]</strong> + <strong>[resultado de negócio]</strong> + <strong>[diferencial Inmetrics]</strong><br><br>
+          Exemplo: <em>"Transformamos o ciclo de desenvolvimento de vocês numa vantagem competitiva — reduzindo o tempo de lançamento em até 40% com IA integrada a cada etapa do processo."</em></p>
+        </div>
+
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-header">✕ Proposição Técnica</div>
+            <div class="compare-item">Oferecemos serviços de QA, automação e Cloud</div>
+            <div class="compare-item">Nossa plataforma LIEV aumenta a produtividade</div>
+            <div class="compare-item">Temos 500 especialistas em IA</div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-header">✓ Proposição de Negócio</div>
+            <div class="compare-item">Reduzimos o tempo entre decisão e entrega — para que vocês capturem oportunidades antes da concorrência</div>
+            <div class="compare-item">Transformamos qualidade de software em experiência de cliente — o que protege receita e reputação</div>
+            <div class="compare-item">Aceleramos times com IA embarcada — sem aumentar headcount</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:28px">O Mapa de Impacto</h3>
+        <p style="font-size:14px;color:var(--muted)">Use este modelo mental para construir cada proposição:</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin:16px 0;border-radius:2px;overflow:hidden">
+          <div style="background:var(--darker);padding:18px 16px;text-align:center">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">De</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:#cc3333">Problema atual</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">Cycles longos, qualidade inconsistente, custo crescente</div>
+          </div>
+          <div style="background:rgba(0,229,204,0.06);padding:18px 16px;text-align:center;border:1px solid rgba(0,229,204,0.15)">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px">Via Inmetrics</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--cyan)">Abordagem</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">LIEV + metodologia + especialistas + governança</div>
+          </div>
+          <div style="background:rgba(255,0,85,0.06);padding:18px 16px;text-align:center">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:8px">Para</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--pink)">Resultado</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">Velocidade, escala, qualidade e ROI mensuráveis</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILAR 4 -->
+    <div class="pillar">
+      <div class="pillar-header">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title-block">
+          <div class="pillar-tag">Pilar 4 · Concretude</div>
+          <div class="pillar-title">Soluções</div>
+          <div class="pillar-subtitle">Objetivo: apresentar o portfólio com foco no problema — não na feature</div>
+        </div>
+      </div>
+      <div class="pillar-body">
+        <p>Este é o único momento em que você fala de produtos — e precisa ser feito com disciplina. A tentação é mostrar tudo. O erro é listar. A solução é <strong>curar</strong>: apresente apenas o que é relevante para o desafio que você acabou de instalar nos pilares anteriores.</p>
+        <p>Para cada solução apresentada, siga a estrutura: <strong>Problema que resolve → Como funciona em alto nível → Resultado esperado → Diferencial Inmetrics.</strong></p>
+
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-header">✕ Abordagem Catálogo</div>
+            <div class="compare-item">Lista todas as unidades de negócio</div>
+            <div class="compare-item">Explica funcionalidades de cada produto</div>
+            <div class="compare-item">Mostra diagramas técnicos de arquitetura</div>
+            <div class="compare-item">Apresenta pricing ou tabela de serviços</div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-header">✓ Abordagem Solução</div>
+            <div class="compare-item">Apresenta 2–3 soluções mapeadas à dor discutida</div>
+            <div class="compare-item">Mostra o impacto no fluxo de negócio do cliente</div>
+            <div class="compare-item">Usa linguagem de resultado (não de processo)</div>
+            <div class="compare-item">Conecta explicitamente à conversa anterior</div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:24px">
+          <div class="callout-label">Regra dos 3</div>
+          <p>Nunca apresente mais de 3 soluções num Inmetrics Day. Mais do que isso é ruído para um C-level. <strong>Curação é posicionamento.</strong> Ao escolher o que mostrar — e o que não mostrar — você demonstra que entende as prioridades do cliente melhor do que uma proposta genérica jamais poderia.</p>
+        </div>
+
+        <h3 style="margin-top:28px">Exemplo: solução apresentada com foco em negócio</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="slide-mock bad">
+            <div class="slide-label">✕ Slide Ruim</div>
+            <div class="slide-content">
+              <div class="slide-title">QaaS — Quality as a Service</div>
+              <ul>
+                <li>Testes funcionais e não-funcionais</li>
+                <li>Automação com Selenium/Cypress</li>
+                <li>Framework proprietário</li>
+                <li>Reports em tempo real</li>
+                <li>SLA de 99,5%</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-mock good">
+            <div class="slide-label">✓ Slide Ideal</div>
+            <div class="slide-content">
+              <div class="slide-title">Qualidade que não trava o lançamento</div>
+              <div class="visual-block">Para quem precisa lançar rápido sem abrir mão da experiência do cliente</div>
+              <div style="font-size:13px;color:rgba(245,245,245,0.7);margin-top:8px">Entregamos qualidade como resultado — não como overhead. Você acelera, a gente garante que não vai quebrar em produção.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PILAR 5 -->
+    <div class="pillar">
+      <div class="pillar-header">
+        <div class="pillar-num">05</div>
+        <div class="pillar-title-block">
+          <div class="pillar-tag">Pilar 5 · Prova</div>
+          <div class="pillar-title">Case de Sucesso</div>
+          <div class="pillar-subtitle">Objetivo: reduzir o risco percebido mostrando que o caminho já foi percorrido</div>
+        </div>
+      </div>
+      <div class="pillar-body">
+        <p>O case não é para impressionar. É para transferir segurança. Um C-level que está considerando uma mudança quer saber: <em>"Já funcionou para alguém como eu?"</em> Essa pergunta precisa ser respondida com precisão — setor similar, desafio parecido, resultado quantificado.</p>
+
+        <div class="callout pink">
+          <div class="callout-label">Estrutura de case executivo — SBR</div>
+          <p><strong>S — Situação:</strong> contexto do cliente (setor, tamanho, momento)<br>
+          <strong>B — Before:</strong> qual era o problema real de negócio (não o técnico)<br>
+          <strong>R — Result:</strong> o que mudou — em números, em tempo, em impacto estratégico</p>
+        </div>
+
+        <div class="compare">
+          <div class="compare-col">
+            <div class="compare-header">✕ Case Técnico</div>
+            <div class="compare-item">Implementamos CI/CD com Jenkins e GitLab</div>
+            <div class="compare-item">Migramos 40 microsserviços para AWS EKS</div>
+            <div class="compare-item">Cobertura de testes chegou a 82%</div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-header">✓ Case Executivo</div>
+            <div class="compare-item">Reduziram o tempo de lançamento de 6 semanas para 9 dias</div>
+            <div class="compare-item">Eliminaram incidentes críticos em produção no período de Black Friday</div>
+            <div class="compare-item">Time de produto conseguiu entregar 3x mais features no mesmo período</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px">
+          <div class="slide-mock bad">
+            <div class="slide-label">✕ Slide Ruim</div>
+            <div class="slide-content">
+              <div class="slide-title">Case: Banco XYZ</div>
+              <ul>
+                <li>Implementação de DevSecOps</li>
+                <li>Automação de testes: 1.200 scripts</li>
+                <li>Integração com 14 sistemas legados</li>
+                <li>Duração: 18 meses</li>
+                <li>Equipe Inmetrics: 23 profissionais</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-mock good">
+            <div class="slide-label">✓ Slide Ideal</div>
+            <div class="slide-content">
+              <div class="slide-title">De 3 semanas para 4 dias</div>
+              <div class="visual-block">Banco de médio porte · Problema: lançamentos lentos perdendo mercado para fintechs</div>
+              <div style="font-size:13px;color:rgba(245,245,245,0.7);margin-top:8px">Em 6 meses: <span style="color:var(--cyan);font-weight:600">ciclo de release 78% mais rápido</span>. O time de produto passou a lançar em semanas o que antes levava um trimestre.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: LINGUAGEM -->
+<section>
+  <div class="container">
+    <div class="section-label">Como falar com C-level</div>
+    <h2>Guia de <span>linguagem</span> executiva</h2>
+    <p>Tom peer-to-peer não é sobre ser informal. É sobre falar de igual para igual — assumindo que seu interlocutor entende o negócio dele e você entende o seu. Sem condescendência, sem jargão técnico desnecessário, sem educação que ele não pediu.</p>
+
+    <div class="lang-grid">
+      <div class="lang-header bad-h">✕ Não diga (tom técnico/didático)</div>
+      <div class="lang-header good-h">✓ Diga (tom executivo/peer)</div>
+
+      <div class="lang-row bad-lang">"Nossa solução oferece features como..."</div>
+      <div class="lang-row good-lang">"O que isso muda para vocês é..."</div>
+
+      <div class="lang-row bad-lang">"Você precisa modernizar sua stack"</div>
+      <div class="lang-row good-lang">"O que está segurando a velocidade de vocês hoje?"</div>
+
+      <div class="lang-row bad-lang">"Vou explicar como funciona o nosso processo"</div>
+      <div class="lang-row good-lang">"Deixa eu mostrar onde isso impacta o negócio de vocês"</div>
+
+      <div class="lang-row bad-lang">"Temos expertise em automação e IA"</div>
+      <div class="lang-row good-lang">"Com o que estamos vendo no mercado, equipes que não integram IA perdem entre 30–40% de velocidade para os que integram"</div>
+
+      <div class="lang-row bad-lang">"Nosso portfólio cobre todas as suas necessidades"</div>
+      <div class="lang-row good-lang">"Com base no que você me contou, há 2 pontos onde podemos ter impacto imediato"</div>
+
+      <div class="lang-row bad-lang">"Somos líderes no ISG Provider Lens"</div>
+      <div class="lang-row good-lang">"Em [nome de cliente similar], conseguimos reduzir X em Y semanas — e o contexto é parecido com o de vocês"</div>
+
+      <div class="lang-row bad-lang">"Vou apresentar nossa proposta de valor"</div>
+      <div class="lang-row good-lang">"Qual é a pressão mais crítica que o board está colocando no roadmap de vocês agora?"</div>
+    </div>
+
+    <div class="principle-list" style="margin-top:40px">
+      <div class="principle-item">
+        <div class="principle-icon">↑</div>
+        <div class="principle-text">
+          <h4>Eleve, não eduque</h4>
+          <p>C-level não quer aprender o que você faz. Quer entender o que ele pode fazer melhor com você. Cada frase deve elevar a conversa para o nível estratégico — não explicar o operacional.</p>
+        </div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-icon">?</div>
+        <div class="principle-text">
+          <h4>Pergunte mais do que afirme</h4>
+          <p>As melhores apresentações executivas são, na prática, conversas guiadas. Cada slide deve ter um ponto de pausa — uma pergunta que abre espaço para o cliente confirmar, corrigir ou expandir.</p>
+        </div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-icon">#</div>
+        <div class="principle-text">
+          <h4>Dados com contexto valem mais que dados isolados</h4>
+          <p>"68% dos CIOs de varejo" é mais forte do que "a maioria das empresas". Sempre atribua os dados a uma fonte e, sempre que possível, conecte-os à realidade do cliente presente.</p>
+        </div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-icon">✓</div>
+        <div class="principle-text">
+          <h4>Menos slides, mais conversa</h4>
+          <p>O Inmetrics Day não é uma palestra. É uma reunião executiva com suporte visual. Uma apresentação de 8–10 slides que gera 40 minutos de conversa real vale mais do que 30 slides apresentados em 45 minutos.</p>
+        </div>
+      </div>
+      <div class="principle-item">
+        <div class="principle-icon">→</div>
+        <div class="principle-text">
+          <h4>Termine com próximo passo, não com agradecimento</h4>
+          <p>O fechamento de uma apresentação executiva deve definir um movimento: <em>"O que faz sentido como próximo passo para vocês?"</em> Nunca termine com "fique à vontade para perguntas".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: CHECKLIST -->
+<section>
+  <div class="container">
+    <div class="section-label">Antes de entrar na sala</div>
+    <h2><span>Checklist</span> executivo</h2>
+    <p>Antes de cada Inmetrics Day, valide esses pontos. Se você não consegue responder a algum, a apresentação precisa ser ajustada.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8px">
+      <div>
+        <h3 style="color:var(--cyan);margin-bottom:16px">Preparação</h3>
+        <ul class="checklist">
+          <li>Você sabe qual é a principal pressão que o CEO/Board está colocando sobre esse diretor agora?</li>
+          <li>Os slides de desafio foram customizados para o setor e momento desse cliente específico?</li>
+          <li>O case escolhido é do mesmo setor ou de um desafio equivalente?</li>
+          <li>Você tem no máximo 10 slides preparados — e sabe quais são opcionais?</li>
+          <li>Você definiu qual é o próximo passo que quer propor ao final?</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color:var(--pink);margin-bottom:16px">Durante a apresentação</h3>
+        <ul class="checklist">
+          <li>Você abriu com contexto do mercado deles — não com quem é a Inmetrics?</li>
+          <li>Você fez ao menos 2 perguntas antes de falar de soluções?</li>
+          <li>Cada solução apresentada foi conectada explicitamente a um desafio que o cliente confirmou?</li>
+          <li>Você resistiu à tentação de mostrar tudo e manteve foco em 2–3 pontos relevantes?</li>
+          <li>Você terminou com um próximo passo concreto, não com "obrigado pela atenção"?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: QUICK REFERENCE -->
+<section style="border-bottom:none">
+  <div class="container">
+    <div class="section-label">Para levar para a reunião</div>
+    <h2>Referência <span>rápida</span></h2>
+
+    <div class="framework-grid">
+      <div class="framework-card" style="border-top-color:var(--pink)">
+        <h4 style="color:var(--pink)">A lógica dos 5 pilares</h4>
+        <p>01 Contexto → 02 Desafio → 03 Proposição → 04 Soluções → 05 Case<br>Cada pilar instala o próximo. Não pule etapas.</p>
+      </div>
+      <div class="framework-card">
+        <h4>A regra do espelho</h4>
+        <p>Antes de mostrar qualquer coisa sobre a Inmetrics, o cliente deve ter se visto no problema. Se ele não se reconheceu nas primeiras 2–3 telas, recomece.</p>
+      </div>
+      <div class="framework-card">
+        <h4>Tom: Peer-to-Peer</h4>
+        <p>Você não está vendendo para ele. Você está resolvendo um problema com ele. Essa diferença de postura muda tudo na linguagem, na postura e na condução.</p>
+      </div>
+      <div class="framework-card" style="border-top-color:var(--pink)">
+        <h4 style="color:var(--pink)">Perguntas > Afirmações</h4>
+        <p>Para cada 3 slides apresentados, uma pergunta aberta. A conversa é o produto do Inmetrics Day — não a apresentação.</p>
+      </div>
+      <div class="framework-card">
+        <h4>Dados com fonte</h4>
+        <p>Forrester, Gartner, HBR, ISG — use fontes de credibilidade quando citar dados. Isso eleva a conversa e valida que você vive o mercado.</p>
+      </div>
+      <div class="framework-card">
+        <h4>Feche com movimento</h4>
+        <p>"O que faz sentido como próximo passo para vocês?" é a pergunta mais valiosa de qualquer Inmetrics Day. Use-a sempre.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:48px">
+      <div class="callout-label">A pergunta que define se a apresentação foi boa</div>
+      <p>Ao sair da reunião, pergunte-se: <strong>"O cliente falou mais do que eu?"</strong> Se a resposta for sim, foi uma boa apresentação executiva. Se não — a próxima começa com mais perguntas e menos slides.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <div class="footer-brand"><span>IN</span>METRICS</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px;text-transform:uppercase">Business, Engineered.</div>
+  </div>
+  <div class="footer-note">
+    Guia de Apresentação Executiva · Inmetrics Day<br>
+    Uso interno · Diretores Comerciais
+  </div>
+</div>
+
+</body>
+</html>
